@@ -1,10 +1,10 @@
 package com.musicstream.app.domain.model
 
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
-import static org.junit.jupiter.api.Assertions.assertEquals
-import static org.junit.jupiter.api.Assertions.assertTrue
 
 /**
  * Unit tests for the [Notification] data model and [NotificationType] enum.
@@ -17,8 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue
 @DisplayName("Notification model unit tests")
 class NotificationTest {
 
-    private val notificationWithType: Notification
-    private val notificationGeneral: Notification
+    private lateinit var notificationWithType: Notification
+    private lateinit var notificationGeneral: Notification
 
     @BeforeEach
     fun setup() {
@@ -66,10 +66,11 @@ class NotificationTest {
     @DisplayName("NotificationType should have all constants")
     fun `NotificationType has all constants`() {
         // Assert
-        assertTrue(NotificationType.values().contains(NotificationType.NEW_RELEASE))
-        assertTrue(NotificationType.values().contains(NotificationType.PLAYLIST_UPDATE))
-        assertTrue(NotificationType.values().contains(NotificationType.GENERAL))
-        assertTrue(NotificationType.values().contains(NotificationType.PROMOTION))
-        assertEquals(4, NotificationType.values().size)
+        val entries = NotificationType.entries
+        assertTrue(entries.contains(NotificationType.NEW_RELEASE))
+        assertTrue(entries.contains(NotificationType.PLAYLIST_UPDATE))
+        assertTrue(entries.contains(NotificationType.GENERAL))
+        assertTrue(entries.contains(NotificationType.PROMOTION))
+        assertEquals(4, entries.size)
     }
 }

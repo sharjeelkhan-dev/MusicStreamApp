@@ -1,20 +1,19 @@
 package com.musicstream.app.domain.model
 
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
-import static org.junit.jupiter.api.Assertions.assertEquals
-import static org.junit.jupiter.api.Assertions.assertNotNull
-import static org.junit.jupiter.api.Assertions.assertTrue
 
 /**
  * Unit tests for the [LrcParser] object.
  *
  * Focus areas:
- * - [cleanTitle] stripping of parentheses and tags
- * - [cleanArtist] first artist extraction
- * - [parse] timestamp-based lyric parsing
- * - [parsePlainToTimed] fallback parsing
+ * - [com.musicstream.app.domain.model.LrcParser.cleanTitle] stripping of parentheses and tags
+ * - [com.musicstream.app.domain.model.LrcParser.cleanArtist] first artist extraction
+ * - [com.musicstream.app.domain.model.LrcParser.parse] timestamp-based lyric parsing
+ * - [com.musicstream.app.domain.model.LrcParser.parsePlainToTimed] fallback parsing
  */
 @DisplayName("LrcParser unit tests")
 class LrcParserTest {

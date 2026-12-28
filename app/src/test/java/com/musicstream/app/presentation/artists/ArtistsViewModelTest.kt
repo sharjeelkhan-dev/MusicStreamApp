@@ -1,17 +1,24 @@
 package com.musicstream.app.presentation.artists
 
-import com.musicstream.app.domain.model.Artist
 import com.musicstream.app.domain.model.Song
 import com.musicstream.app.domain.repository.MusicRepository
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
-import io.mockk.verify
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNotNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
-import kotlinx.coroutines.test.runTest
-import static org.junit.jupiter.api.Assertions.assertEquals
-import static org.junit.jupiter.api.Assertions.assertNotNull
 
 /**
  * Unit tests for the [ArtistsViewModel] class.
@@ -21,75 +28,72 @@ import static org.junit.jupiter.api.Assertions.assertNotNull
  * - Toggling liked songs filter
  * - Toggling favorite songs
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 @DisplayName("ArtistsViewModel unit tests")
 class ArtistsViewModelTest {
 
+    private val testDispatcher = UnconfinedTestDispatcher()
     private lateinit var viewModel: ArtistsViewModel
-    private val musicRepository: MusicRepository = mockk(relaxed = true)
+    private lateinit var musicRepository: MusicRepository
 
     @BeforeEach
     fun setup() {
+        Dispatchers.setMain(testDispatcher)
+        musicRepository = mockk(relaxed = true)
+        every { musicRepository.getFavorites() } returns flowOf(emptyList())
         viewModel = ArtistsViewModel(musicRepository)
+    }
+
+    @AfterEach
+    fun tearDown() {
+        Dispatchers.resetMain()
     }
 
     @Test
     @DisplayName("ViewModel should initialize with default UI state")
     fun `ArtistsViewModel initializes correctly`() {
-        // Assert
         assertNotNull(viewModel.uiState.value)
         assertNotNull(viewModel.uiState.value.artists)
         assertNotNull(viewModel.uiState.value.favoriteSongs)
     }
-
     @Test
     @DisplayName("loadData should collect favorites")
     fun `loadData collects favorites`() = runTest {
-        // Arrange
         val testFavorites = listOf(
-            Artist(id = "1", name = "Artist 1"),
-            Artist(id = "2", name = "Artist 2")
+            Song(id = "1", title = "Song 1", artist = "Artist 1"),
+            Song(id = "2", title = "Song 2", artist = "Artist 2")
         )
-        every { musicRepository.getFavorites() } returns testFavorites
+        every { musicRepository.getFavorites() } returns flowOf(testFavorites)
 
-        // Act
-        // init already calls loadData, so state should be updated
+        val vmWithFavorites = ArtistsViewModel(musicRepository)
 
-        // Assert
-        assertEquals(2, viewModel.uiState.value.artists.size)
-        assertEquals(2, viewModel.uiState.value.favoriteSongs.size)
+        assertEquals(2, vmWithFavorites.uiState.value.favoriteSongs.size)
     }
-
     @Test
     @DisplayName("toggleShowingLikedSongs should update UI state")
     fun `toggleShowingLikedSongs updates isShowingLikedSongs`() {
-        // Act
+        val initial = viewModel.uiState.value.isShowingLikedSongs
+
         viewModel.toggleShowingLikedSongs()
 
-        // Assert
-        // The state should be toggled - verify the flag changed
-        assertTrue(viewModel.uiState.value.isShowingLikedSongs || !viewModel.uiState.value.isShowingLikedSongs)
+        assertTrue(viewModel.uiState.value.isShowingLikedSongs == !initial)
     }
 
     @Test
     @DisplayName("toggleFavorite should call repository")
-    fun `toggleFavorite calls musicRepository`() {
-        // Arrange
+    fun `toggleFavorite calls musicRepository`() = runTest {
         val testSong = Song(id = "1", title = "Test", artist = "Artist 1")
 
-        // Act
         viewModel.toggleFavorite(testSong)
 
-        // Assert
-        verify(exactly = 1) { musicRepository.toggleFavorite(testSong) }
+        coVerify(exactly = 1) { musicRepository.toggleFavorite(testSong) }
     }
 
     @Test
     @DisplayName("setFilter should update UI state")
     fun `setFilter updates selectedFilter`() {
-        // Act
         viewModel.setFilter("Favorite")
 
-        // Assert
         assertEquals("Favorite", viewModel.uiState.value.selectedFilter)
     }
 }

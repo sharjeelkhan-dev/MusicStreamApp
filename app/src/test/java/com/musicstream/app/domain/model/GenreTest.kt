@@ -1,9 +1,9 @@
 package com.musicstream.app.domain.model
 
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
-import static org.junit.jupiter.api.Assertions.assertEquals
 
 /**
  * Unit tests for the [Genre] data model.
@@ -15,8 +15,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals
 @DisplayName("Genre model unit tests")
 class GenreTest {
 
-    private val genreWithFullData: Genre
-    private val genreWithMinimalData: Genre
+    private lateinit var genreWithFullData: Genre
+    private lateinit var genreWithMinimalData: Genre
 
     @BeforeEach
     fun setup() {
@@ -28,8 +28,10 @@ class GenreTest {
 
         genreWithMinimalData = Genre(
             id = "2",
-            name = "Jazz"
+            name = "Jazz",
+            string = "jazz"
         )
+
     }
 
     @Test

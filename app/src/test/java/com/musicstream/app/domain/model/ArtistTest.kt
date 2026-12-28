@@ -1,9 +1,10 @@
 package com.musicstream.app.domain.model
 
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
-import static org.junit.jupiter.api.Assertions.assertEquals
 
 /**
  * Unit tests for the [Artist] data model.
@@ -15,8 +16,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals
 @DisplayName("Artist model unit tests")
 class ArtistTest {
 
-    private val artistWithDetails: Artist
-    private val artistWithMinimalData: Artist
+    private lateinit var artistWithDetails: Artist
+    private lateinit var artistWithMinimalData: Artist
 
     @BeforeEach
     fun setup() {
@@ -35,10 +36,10 @@ class ArtistTest {
     }
 
     @Test
-    @DisplayName("Artist should have correct default values")
-    fun `Artist has correct default values for imageUrl, followerCount, and songCount`() {
+    @DisplayName("Artist should store provided values")
+    fun `Artist stores provided values for imageUrl, followerCount, and songCount`() {
         // Assert
-        assertEquals("", artistWithDetails.imageUrl)
+        assertEquals("https://example.com/artist.jpg", artistWithDetails.imageUrl)
         assertEquals("100000", artistWithDetails.followerCount)
         assertEquals(50, artistWithDetails.songCount)
     }
@@ -69,7 +70,13 @@ class ArtistTest {
     @DisplayName("Artist copy should preserve all properties")
     fun `Artist copy preserves properties`() {
         // Arrange
-        val original = Artist(id = "1", name = "Original", imageUrl = "url", followerCount = "100", songCount = 5)
+        val original = Artist(
+            id = "1",
+            name = "Original",
+            imageUrl = "url",
+            followerCount = "100",
+            songCount = 5
+        )
 
         // Act
         val copied = original.copy()

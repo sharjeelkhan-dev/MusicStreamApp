@@ -1,11 +1,10 @@
 package com.musicstream.app.domain.model
 
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
-import static org.junit.jupiter.api.Assertions.assertEquals
-import static org.junit.jupiter.api.Assertions.assertTrue
-import java.util.Collections
 
 /**
  * Unit tests for the [Playlist] data model.
@@ -18,8 +17,8 @@ import java.util.Collections
 @DisplayName("Playlist model unit tests")
 class PlaylistTest {
 
-    private val playlistWithSongs: Playlist
-    private val playlistEmpty: Playlist
+    private lateinit var playlistWithSongs: Playlist
+    private lateinit var playlistEmpty: Playlist
 
     @BeforeEach
     fun setup() {
@@ -65,7 +64,9 @@ class PlaylistTest {
     @DisplayName("Playlist should allow adding songs")
     fun `Playlist can add songs`() {
         // Act
-        val playlistWithAddedSong = playlistEmpty.copy(songs = listOf(Song(id = "1", title = "New Song", artist = "Artist")))
+        val playlistWithAddedSong = playlistEmpty.copy(
+            songs = listOf(Song(id = "1", title = "New Song", artist = "Artist"))
+        )
 
         // Assert
         assertEquals(1, playlistWithAddedSong.songs.size)

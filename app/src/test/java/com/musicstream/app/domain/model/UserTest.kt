@@ -1,9 +1,12 @@
 package com.musicstream.app.domain.model
 
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
-import static org.junit.jupiter.api.Assertions.assertEquals
 
 /**
  * Unit tests for the [User] data model.
@@ -15,8 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals
 @DisplayName("User model unit tests")
 class UserTest {
 
-    private val userWithFullData: User
-    private val userMinimal: User
+    private lateinit var userWithFullData: User
+    private lateinit var userMinimal: User
 
     @BeforeEach
     fun setup() {
@@ -26,10 +29,10 @@ class UserTest {
             email = "test@example.com",
             isPremium = false
         )
-
         userMinimal = User(
             id = "2",
-            name = "Minimal User"
+            name = "Minimal User",
+            email = "minimal@example.com"
         )
     }
 
